@@ -1,0 +1,46 @@
+/* auth.css - extra styles for the login/register pages and the user area in the header.
+   Uses variables from style.css (--red, --ink, --line ...). Does not change style.css. */
+
+/* ---------- Header: user area ---------- */
+.header-actions{align-items:center}
+.header-actions .hello{font-size:11px;font-weight:700;color:#555}
+.header-actions a.link{font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#555}
+.header-actions a.link:hover{color:var(--red)}
+.header-actions .btn{padding:10px 16px;font-size:10px}
+
+/* ---------- Login / Register layout ---------- */
+.auth-wrap{display:grid;grid-template-columns:1fr 1fr;min-height:640px}
+.auth-side{background:#171717;color:#fff;padding:70px 8%;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.auth-side h2{font:800 clamp(50px,6vw,86px)/.88 'Barlow Condensed';letter-spacing:-1px;margin:0 0 22px;color:#fff}
+.auth-side h2 em{font-style:normal;color:var(--red)}
+.auth-side p{color:#c8c8c8;font-size:13px;line-height:1.8;max-width:380px;margin:0}
+.auth-stamp{position:absolute;right:6%;bottom:30px;font:900 110px/.72 'Barlow Condensed';color:#ffffff18;transform:rotate(-10deg);text-align:center}
+.auth-stamp span{color:#e5242a55}
+
+.auth-form-area{display:flex;align-items:center;justify-content:center;padding:60px 6%;background:var(--panel)}
+.auth-card{width:100%;max-width:440px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:38px 34px;box-shadow:0 4px 20px #00000008}
+.auth-card h1{font:800 46px/.9 'Barlow Condensed';letter-spacing:-.5px;margin:0 0 22px;color:#171717}
+.auth-card label{display:block;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#555;margin:16px 0 6px}
+.auth-card input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;transition:.2s}
+.auth-card input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px #e5242a1f}
+.auth-card .btn{width:100%;margin-top:26px;padding:15px 20px}
+.auth-note{text-align:center;font-size:13px;color:var(--muted);margin:22px 0 0}
+.auth-note a{color:var(--red);font-weight:700}
+
+/* ---------- Messages ---------- */
+.alert{padding:11px 14px;border-radius:6px;font-size:13px;margin-bottom:6px;line-height:1.5}
+.alert p{margin:3px 0}
+.alert-error{background:#fdecec;color:#9b1c1c;border:1px solid #f5c2c2}
+.alert-success{background:#e8f6ec;color:#1d6b2f;border:1px solid #bfe3c9}
+
+/* ---------- Mobile ---------- */
+@media(max-width:800px){
+  .auth-wrap{grid-template-columns:1fr}
+  .auth-side{padding:45px 7%}
+  .auth-stamp{font-size:70px;bottom:15px}
+  .auth-form-area{padding:35px 5%}
+  .auth-card{padding:28px 22px}
+}
+@media(max-width:700px){
+  .header-actions .hello{display:none}
+}

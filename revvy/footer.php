@@ -1,0 +1,6 @@
+<footer>
+    <div><a class="brand" href="index.php">REVVY<span>.</span><small>IN</small></a><p>Small cars. Big obsession.</p></div>
+    <small>&copy; 2026 REVVY.IN. Made for collectors.</small>
+</footer>
+</body>
+</html>

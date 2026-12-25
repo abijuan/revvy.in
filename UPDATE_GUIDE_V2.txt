@@ -1,0 +1,96 @@
+====================================================================
+  REVVY.IN - UPDATE GUIDE V2
+  (Forgot Password, Multi-Photo Products & AI, Order Emails, Related Cars)
+====================================================================
+
+IMPORTANT BEFORE YOU START:
+1. Back up your existing C:\xampp\htdocs\revvy\ folder (especially ai\.env
+   and send_otp.php).
+2. For security, ai\.env is NOT included inside revvy_final.zip.
+   Copy your existing ai\.env back into C:\xampp\htdocs\revvy\ai\.env.
+3. Also copy your Gmail address and 16-character Google App Password in
+   send_otp.php (mail_helper.php automatically reuses them for Reset
+   Password OTPs, Order Confirmations, and Courier Tracking Emails).
+
+--------------------------------------------------------------------
+1. EXACT SQL QUERIES TO RUN IN phpMyAdmin (IN ORDER)
+--------------------------------------------------------------------
+Open http://localhost/phpmyadmin -> select the "revvy" database ->
+click the SQL tab -> paste and run each query below:
+
+-- Step 1: Forgot Password OTP columns on users
+ALTER TABLE users
+  ADD COLUMN IF NOT EXISTS reset_otp VARCHAR(6) DEFAULT NULL,
+  ADD COLUMN IF NOT EXISTS reset_otp_expires DATETIME DEFAULT NULL;
+
+-- Step 2: Multiple gallery photos table for Shop Products / Combos
+CREATE TABLE IF NOT EXISTS product_images (
+  image_id INT AUTO_INCREMENT PRIMARY KEY,
+  product_id INT NOT NULL,
+  image_path VARCHAR(255) NOT NULL,
+  sort_order INT NOT NULL DEFAULT 0,
+  INDEX idx_product_images_pid (product_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Step 3: Multi-image history column for Revvy AI
+ALTER TABLE ai_messages
+  ADD COLUMN IF NOT EXISTS images_json MEDIUMTEXT DEFAULT NULL AFTER image_path;
+
+-- Step 4: Optional tracking URL column for Order Emails
+ALTER TABLE orders
+  ADD COLUMN IF NOT EXISTS tracking_url VARCHAR(255) DEFAULT NULL AFTER tracking_id;
+
+(Note: schema_guard.php and ai/history.php also check and add these
+automatically if missing, so running the SQL above simply ensures
+everything is ready immediately.)
+
+--------------------------------------------------------------------
+2. HOW TO VERIFY EACH OF THE 5 NEW FEATURES
+--------------------------------------------------------------------
+
+[1] FORGOT PASSWORD (via PHPMailer + OTP)
+    - Open http://localhost/revvy/login.php
+    - Click "Forgot Password?" below the password field.
+    - Enter a registered email -> check your inbox for
+      "Reset Your Revvy.in Password" (6-digit OTP, 15-min expiry).
+    - On reset_password.php, enter the OTP + new password + confirm.
+    - Log in with the new password on login.php.
+
+[2] MULTIPLE PHOTO UPLOAD FOR SHOP PRODUCTS / COMBOS
+    - Open http://localhost/revvy/admin/products.php
+    - Add or edit a product -> select 2 or more images in
+      "Multiple Photos / Combo Gallery" and save.
+    - Edit the product again: you will see all uploaded thumbnails
+      with "Set Cover" and individual "Delete" buttons.
+    - Open the product on http://localhost/revvy/product.php?id=...
+      and click the thumbnails below the main photo to switch views.
+
+[3] MULTIPLE PHOTO UPLOAD IN REVVY AI
+    - Open http://localhost/revvy/ai/index.php (hard-refresh Ctrl+F5
+      once so ai.css?v=7 and ai.js?v=7 load cleanly).
+    - Click "Photos" and select up to 5 images at once.
+    - Verify thumbnail previews appear above the input with an "×"
+      button to remove individual images before sending.
+    - Send the message -> all images appear in your chat bubble,
+      are sent to Gemini together, and remain visible after reload.
+    - If a network error occurs, click "Retry" to re-send the text
+      prompt along with ALL attached images.
+
+[4] AUTOMATED ORDER & COURIER EMAIL NOTIFICATIONS
+    - Ensure Gmail SMTP credentials are set in send_otp.php.
+    - Place a COD order on checkout.php OR click "Simulate Payment
+      Success" on payment_demo.php -> buyer receives confirmation email.
+    - Open http://localhost/revvy/admin/orders.php -> change order
+      status (e.g. Shipped), fill Courier Name / Tracking ID / optional
+      Tracking URL, and click "Save Order & Tracking".
+    - Buyer receives an email with the new status & tracking details.
+    - (If SMTP is unconfigured or fails, errors are logged via
+      error_log() and checkout/admin updates still succeed cleanly.)
+
+[5] "YOU MAY ALSO LIKE" RELATED CAR SUGGESTIONS
+    - Open any product page (http://localhost/revvy/product.php?id=...).
+    - Scroll below the main product layout to see 4-6 related cars
+      prioritizing the same subcategory/category, padded with latest
+      in-stock models.
+
+====================================================================

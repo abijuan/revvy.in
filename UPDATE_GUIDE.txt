@@ -1,0 +1,108 @@
+REVVY.IN - UPDATE GUIDE (revvy_updated.zip)
+===========================================
+
+BEFORE YOU REPLACE FILES:
+- Copy your existing `C:\xampp\htdocs\revvy\ai\.env` to your Desktop so you keep your Gemini API key.
+- Extract `revvy_updated.zip` and replace `C:\xampp\htdocs\revvy\` with the extracted `revvy` folder.
+- Paste your saved `.env` file back into `C:\xampp\htdocs\revvy\ai\.env`.
+
+--------------------------------------------------------------------
+1. EXACT SQL QUERIES TO RUN IN PHPMYADMIN (IN ORDER)
+--------------------------------------------------------------------
+Open http://localhost/phpmyadmin -> click the `revvy` database -> SQL tab.
+(If you are doing a brand-new install, just import `database/revvy.sql` instead.)
+
+-- Step 1A: Add OTP verification columns to `users`
+ALTER TABLE users
+  ADD COLUMN is_verified TINYINT(1) NOT NULL DEFAULT 0,
+  ADD COLUMN otp_code VARCHAR(6) DEFAULT NULL;
+
+-- Step 1B: Keep existing test accounts unlocked
+UPDATE users SET is_verified = 1;
+
+-- Step 1C: Create `site_settings` table for Community links & Terms & Policy
+CREATE TABLE IF NOT EXISTS site_settings (
+  setting_key VARCHAR(64) PRIMARY KEY,
+  setting_value TEXT NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT IGNORE INTO site_settings (setting_key, setting_value) VALUES
+('instagram_url', 'https://instagram.com/revvy.in'),
+('whatsapp_direct_url', 'https://wa.me/919000000000'),
+('whatsapp_group_url', 'https://chat.whatsapp.com/'),
+('terms_policy', 'Edit your Terms & Policy inside Admin -> Community.');
+
+-- Step 1D: Add parent_id to `categories` and subcategory to `products`
+ALTER TABLE categories ADD COLUMN parent_id INT DEFAULT NULL AFTER category_name;
+ALTER TABLE products ADD COLUMN subcategory VARCHAR(100) DEFAULT NULL AFTER category;
+
+-- Step 1E: Replace old categories with Hotwheels (+4 sub-categories), Majorette, CCA, Mini GT
+DELETE FROM categories WHERE LOWER(category_name) IN ('jdm','exotic','muscle','classic','track','limited edition');
+
+INSERT INTO categories (category_name, parent_id, description, status) VALUES
+('Hotwheels', NULL, 'Hot Wheels 1:64 diecast cars & sets', 'active'),
+('Majorette', NULL, 'Detailed diecast cars & sets', 'active'),
+('CCA', NULL, 'Cool Chic Auto collector castings', 'active'),
+('Mini GT', NULL, 'True 1:64 scale detailed miniatures', 'active');
+
+SET @hw_id = (SELECT category_id FROM categories WHERE category_name = 'Hotwheels' AND parent_id IS NULL LIMIT 1);
+INSERT INTO categories (category_name, parent_id, description, status) VALUES
+('Mainlines', @hw_id, 'Standard carded mainline releases', 'active'),
+('Silver Series', @hw_id, 'Mid-tier themed Silver Series castings', 'active'),
+('Premium', @hw_id, 'Car Culture, Boulevard & Real Riders', 'active'),
+('Team Transport', @hw_id, 'Car + flatbed hauler collector sets', 'active');
+
+--------------------------------------------------------------------
+2. PHPMailer & GMAIL APP PASSWORD SETUP (FOR 6-DIGIT EMAIL OTP)
+--------------------------------------------------------------------
+1. Download PHPMailer from: https://github.com/PHPMailer/PHPMailer (Code -> Download ZIP).
+2. Extract it and copy its `src` folder into:
+     C:\xampp\htdocs\revvy\phpmailer\src\
+   Make sure you see:
+     C:\xampp\htdocs\revvy\phpmailer\src\PHPMailer.php
+     C:\xampp\htdocs\revvy\phpmailer\src\SMTP.php
+     C:\xampp\htdocs\revvy\phpmailer\src\Exception.php
+3. Turn on 2-Step Verification in your Google Account -> Security -> App passwords.
+   Generate a 16-character App Password for "Mail".
+4. Open `C:\xampp\htdocs\revvy\send_otp.php` and update lines 14 and 17:
+     define('REVVY_GMAIL_USER', 'yourgmail@gmail.com');
+     define('REVVY_GMAIL_APP_PASSWORD', 'your16charapppass');
+   (Remove any spaces from the 16-character password.)
+
+--------------------------------------------------------------------
+3. 3D 360° MODEL PLACEMENT (`home.php`)
+--------------------------------------------------------------------
+Your uploaded Nissan Skyline R34 GT-R `.glb` file is already included at:
+  C:\xampp\htdocs\revvy\assets\models\skyline_r34_blue.glb
+If you ever want to swap the 3D car model, replace that exact file.
+
+--------------------------------------------------------------------
+4. HOW TO VERIFY EACH NEW FEATURE ON http://localhost/revvy/
+--------------------------------------------------------------------
+1. OTP Verification:
+   - Register a new email at http://localhost/revvy/register.php
+   - You are redirected to `verify_otp.php` and receive a 6-digit OTP via Gmail.
+   - Try logging in before verifying -> `login.php` prompts you with a link to `verify_otp.php`.
+   - Enter the 6-digit code -> `is_verified = 1`, `otp_code = NULL`, then log in normally.
+
+2. Community + Admin-Editable Links & Terms:
+   - Confirm nav bars across all pages now read "Community" (instead of "Collector's Choice").
+   - Open http://localhost/revvy/admin/choice.php -> update Instagram, WhatsApp Direct Chat,
+     WhatsApp Sales Group, and Terms & Policy -> click Save Community Settings.
+   - Open http://localhost/revvy/choice/index.php -> verify buttons open in new tabs and Terms appear.
+
+3. Revvy AI Retry Button:
+   - Open http://localhost/revvy/ai/index.php and press Ctrl+Shift+R (hard refresh).
+   - Trigger a network/API error (e.g., disconnect Wi-Fi or temporarily pause API key).
+   - Verify a red "↻ Retry" button appears inside the error bubble and re-sends your exact message & photo.
+
+4. Shop Categories & Hotwheels Sub-categories:
+   - Open http://localhost/revvy/admin/categories.php -> verify Hotwheels (with Mainlines,
+     Silver Series, Premium, Team Transport), Majorette, CCA, and Mini GT.
+   - Open http://localhost/revvy/admin/products.php -> select "Hotwheels" and confirm the
+     Sub-category dropdown appears with the 4 Hotwheels sub-categories.
+   - Open http://localhost/revvy/shop.php -> click "Hotwheels" and verify the 4 sub-category filter pills appear.
+
+5. 360° Blue Nissan Skyline GT-R (R34) Viewer:
+   - Open http://localhost/revvy/home.php and scroll to the "YOUR GARAGE. YOUR STORY." dark banner.
+   - Confirm the 3D Skyline GT-R auto-rotates continuously and supports drag-to-rotate on desktop & mobile.

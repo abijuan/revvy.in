@@ -1,0 +1,125 @@
+
+
+/* REVVY shop pages */
+.shop-page{background:#fff}.shop-hero{min-height:330px;padding:65px 8%;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(110deg,#f7f7f7 0%,#fff 65%);border-bottom:1px solid var(--line)}
+.shop-hero h1,.cart-page h1{font:900 clamp(52px,7vw,88px)/.86 'Barlow Condensed';margin:0;color:var(--ink);letter-spacing:-1px}.shop-hero h1 em,.shop-toolbar h2 em,.cart-page h1 em{font-style:normal;color:var(--red)}.shop-hero p{max-width:470px;color:#666;line-height:1.8;font-size:14px}.shop-hero-mark{font:900 92px/.8 'Barlow Condensed';color:#e5242a;text-align:center;transform:rotate(-7deg)}.shop-hero-mark small{display:block;font:800 9px 'DM Sans';letter-spacing:2px;color:#777;margin-top:12px}
+.shop-content{padding:70px 8% 95px}.shop-toolbar{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:28px}.shop-toolbar h2{font:800 54px/.9 'Barlow Condensed';margin:0}.shop-toolbar p{color:#777;font-size:12px}.shop-search{display:flex;gap:8px;width:min(440px,100%)}.shop-search input{min-width:0;flex:1;border:1px solid #ddd;padding:13px 15px;border-radius:4px;outline:none}.shop-search input:focus{border-color:var(--red)}
+.shop-categories{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px}.shop-categories a{border:1px solid #ddd;padding:10px 15px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;border-radius:3px}.shop-categories a:hover,.shop-categories a.selected{background:#171717;color:#fff;border-color:#171717}
+.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.product-card{border:1px solid #e9e9e9;border-radius:7px;overflow:hidden;background:#fff;transition:transform .25s,box-shadow .25s}.product-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px #00000010}.product-art,.detail-art{height:230px;display:block;position:relative;overflow:hidden;background:#eee}.art-blue{background:linear-gradient(135deg,#e8eff5,#a9bdcc)}.art-red{background:linear-gradient(135deg,#f7e9e9,#dba5a5)}.art-yellow{background:linear-gradient(135deg,#f6f0d8,#d7c16b)}.art-orange{background:linear-gradient(135deg,#f8e9dc,#d8a47d)}.art-black{background:linear-gradient(135deg,#e5e5e5,#888)}.art-green{background:linear-gradient(135deg,#e2eee5,#94b49b)}.art-silver{background:linear-gradient(135deg,#f4f4f4,#b9bec4)}.art-purple{background:linear-gradient(135deg,#eee7f4,#b4a1c7)}
+.product-tag{position:absolute;top:13px;left:13px;background:var(--red);color:#fff;padding:6px 8px;font-size:8px;font-weight:900;letter-spacing:1px}.scale-label{position:absolute;right:13px;top:13px;font:900 18px 'Barlow Condensed';color:#171717;background:#ffffffc9;padding:4px 7px}.art-caption{position:absolute;bottom:12px;left:14px;font-size:8px;font-weight:900;letter-spacing:1.8px;color:#333}
+.car-placeholder{position:absolute;left:50%;top:53%;width:72%;height:70px;transform:translate(-50%,-50%);filter:drop-shadow(0 12px 7px #0002)}.car-body{position:absolute;left:0;right:0;bottom:10px;height:38px;background:linear-gradient(180deg,#555,#111 55%,#222);border-radius:40% 28% 18% 18% / 60% 60% 35% 35%;border-bottom:5px solid #111}.car-roof{position:absolute;z-index:1;left:25%;top:0;width:48%;height:42px;background:linear-gradient(135deg,#222,#666);clip-path:polygon(18% 0,75% 0,100% 100%,0 100%)}.car-roof:after{content:"";position:absolute;inset:5px 8px 4px;background:linear-gradient(135deg,#b8c8d1,#303a43);clip-path:polygon(18% 0,75% 0,100% 100%,0 100%)}.wheel{position:absolute;z-index:2;bottom:0;width:27px;height:27px;border:6px solid #111;border-radius:50%;background:#aaa;box-shadow:inset 0 0 0 3px #444}.wheel-one{left:17%}.wheel-two{right:16%}
+.product-info{padding:15px 15px 10px;display:flex;justify-content:space-between;gap:8px}.product-brand{font-size:8px;font-weight:900;letter-spacing:1.2px;color:var(--red);text-transform:uppercase}.product-info h3{font:700 18px 'Space Grotesk';margin:6px 0}.product-info h3 a:hover{color:var(--red)}.product-scale{font-size:10px;color:#888}.product-price{text-align:right;white-space:nowrap;padding-top:14px}.product-price strong{display:block;font-size:14px}.product-price del,.detail-price del{font-size:10px;color:#999}.product-actions{display:flex;gap:7px;padding:0 15px 15px}.product-actions .btn{flex:1;padding:11px 7px;font-size:9px;gap:4px}
+.empty-state{text-align:center;padding:70px 20px;border:1px dashed #ddd;background:#fafafa}.empty-state h3{font:800 34px 'Barlow Condensed';margin:0 0 8px}.empty-state p{color:#777;font-size:13px;margin-bottom:22px}
+.detail-page{padding:45px 8% 90px}.back-link{font-size:10px;font-weight:900;letter-spacing:1px;color:#555}.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center;margin-top:28px}.detail-art{height:440px;border-radius:8px}.detail-art .car-placeholder{width:78%;transform:translate(-50%,-50%) scale(1.35)}.detail-copy h1{font:900 clamp(42px,5vw,68px)/.9 'Barlow Condensed';margin:0 0 18px}.detail-price{font-size:25px;font-weight:800}.detail-copy>p:not(.detail-price){color:#666;line-height:1.8;font-size:14px}.detail-copy ul{padding-left:18px;color:#555;font-size:12px;line-height:2}.demo-note{font-size:10px!important;color:#999!important;line-height:1.6}.cart-page{padding:65px 8% 100px;min-height:60vh}.cart-page h1{margin-bottom:35px}.cart-layout{display:grid;grid-template-columns:1.5fr .8fr;gap:35px}.cart-row{display:flex;align-items:center;gap:15px;padding:15px 0;border-bottom:1px solid #eee}.cart-mini{width:110px;height:78px;position:relative;flex-shrink:0;border-radius:4px;overflow:hidden}.cart-mini .car-placeholder{transform:translate(-50%,-50%) scale(.7)}.cart-product{display:grid;gap:6px;flex:1}.cart-product strong{font-size:12px}.cart-product small{font-size:10px;color:#888}.qty-form{display:flex;align-items:center;gap:5px}.qty-form input{width:48px;padding:7px;border:1px solid #ddd}.text-link,.remove-link,.clear-cart{border:0;background:none;cursor:pointer;font-size:10px;font-weight:800;color:var(--red)}.remove-link{color:#888}.cart-summary{background:#f7f7f7;padding:25px;height:max-content}.cart-summary>div{display:flex;justify-content:space-between;font-size:12px;margin:17px 0}.cart-summary hr{border:0;border-top:1px solid #ddd}.cart-summary .cart-total{font-size:16px;font-weight:900}.cart-summary>.btn{width:100%;margin-top:10px}.clear-cart{display:block;margin:15px auto}.cart-summary .demo-note{margin-top:20px}
+@media(max-width:1050px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.shop-nav{gap:12px}.shop-nav a{font-size:9px}}
+@media(max-width:760px){.shop-hero{padding:48px 6%;min-height:290px}.shop-hero-mark{font-size:65px}.shop-content{padding:50px 6%}.shop-toolbar{align-items:stretch;flex-direction:column}.shop-search{width:100%}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.product-art{height:175px}.product-info{padding:12px 10px 8px;display:block}.product-price{text-align:left;padding-top:7px}.product-actions{padding:0 10px 10px;flex-direction:column}.product-actions .btn{width:100%}.detail-layout,.cart-layout{grid-template-columns:1fr;gap:25px}.detail-art{height:300px}.detail-page{padding:35px 6% 65px}.cart-page{padding:45px 6% 70px}.cart-row{flex-wrap:wrap}.cart-mini{width:85px}.cart-product{min-width:130px}.shop-hero-mark{display:none}}
+@media(max-width:420px){.product-grid{grid-template-columns:1fr}.product-art{height:230px}.shop-search{flex-direction:column}.shop-search .btn{width:100%}}
+
+.db-product-image{width:100%;height:100%;object-fit:contain;display:block;padding:18px;box-sizing:border-box}.detail-art .db-product-image{padding:35px}.cart-mini .db-product-image{padding:5px}
+
+
+/* REVVY advanced shop filters and sorting */
+.shop-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 24px;padding:16px 0;border-top:1px solid #eee;border-bottom:1px solid #eee}
+.filter-open-btn{display:inline-flex;align-items:center;gap:10px;border:1px solid #171717;background:#171717;color:#fff;padding:12px 17px;border-radius:3px;font:800 10px 'DM Sans',sans-serif;letter-spacing:1px;cursor:pointer;transition:background .2s,color .2s}
+.filter-open-btn:hover{background:var(--red);border-color:var(--red)}
+.filter-icon{font-size:18px;line-height:10px}
+.filter-count{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:50px;background:var(--red);color:#fff;font-size:10px}
+.sort-form{display:flex;align-items:center;gap:12px}
+.sort-form label{font-size:9px;font-weight:900;letter-spacing:1px;color:#777}
+.sort-form select{min-width:180px;padding:11px 35px 11px 12px;border:1px solid #ddd;border-radius:3px;background:#fff;color:#171717;font:600 11px 'DM Sans',sans-serif;cursor:pointer}
+.filter-backdrop{position:fixed;inset:0;background:#0008;z-index:9998;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.filter-backdrop.is-visible{opacity:1;visibility:visible}
+.filter-panel{position:fixed;z-index:9999;top:0;right:0;width:min(440px,100%);height:100dvh;background:#fff;box-shadow:-15px 0 45px #0002;transform:translateX(105%);transition:transform .3s ease;display:flex;flex-direction:column;visibility:hidden}
+.filter-panel.is-open{transform:translateX(0);visibility:visible}
+body.filters-open{overflow:hidden}
+.filter-panel-header{display:flex;align-items:center;justify-content:space-between;padding:27px 28px 20px;border-bottom:1px solid #eee}
+.filter-panel-header h2{font:900 35px/.95 'Barlow Condensed',sans-serif;margin:8px 0 0;color:#171717}
+.filter-panel-header h2 em{font-style:normal;color:var(--red)}
+.filter-close-btn{width:38px;height:38px;border:1px solid #ddd;border-radius:50%;background:#fff;font-size:27px;line-height:1;cursor:pointer;color:#171717}
+.filter-close-btn:hover{background:#171717;color:#fff}
+.filter-form{overflow-y:auto;display:flex;flex-direction:column;flex:1;padding:0 28px 24px}
+.filter-group{padding:22px 0;border-bottom:1px solid #eee}
+.filter-group h3{margin:0 0 15px;font:900 10px 'DM Sans',sans-serif;letter-spacing:1.4px;color:#171717}
+.price-inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.price-inputs label{display:grid;gap:7px;font-size:10px;font-weight:700;color:#777;position:relative}
+.price-inputs label span{position:absolute;left:11px;bottom:11px;color:#777;font-size:12px}
+.price-inputs input{width:100%;box-sizing:border-box;padding:11px 10px 11px 26px;border:1px solid #ddd;border-radius:3px;font:600 12px 'DM Sans',sans-serif;outline:none}
+.price-inputs input:focus{border-color:var(--red)}
+.filter-check-list,.filter-radio-list{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}
+.filter-check{display:flex;align-items:center;gap:9px;font-size:11px;color:#555;cursor:pointer}
+.filter-check input{width:15px;height:15px;margin:0;accent-color:var(--red);cursor:pointer}
+.filter-chip-list{display:flex;flex-wrap:wrap;gap:8px}
+.filter-chip{cursor:pointer}
+.filter-chip input{position:absolute;opacity:0;pointer-events:none}
+.filter-chip span{display:inline-block;padding:8px 12px;border:1px solid #ddd;border-radius:3px;font-size:10px;font-weight:800;color:#555}
+.filter-chip input:checked+span{background:#171717;border-color:#171717;color:#fff}
+.filter-panel-actions{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 0;background:#fff}
+.filter-clear-btn{font-size:9px;font-weight:900;letter-spacing:1px;color:#777;text-decoration:underline;text-underline-offset:4px}
+.filter-panel-actions .btn{min-width:170px;justify-content:center}
+@media(max-width:760px){
+ .shop-controls{align-items:stretch}
+ .filter-open-btn{justify-content:center;flex:1}
+ .sort-form{flex:1;min-width:0;gap:6px;flex-direction:column;align-items:stretch}
+ .sort-form label{font-size:8px}
+ .sort-form select{width:100%;min-width:0;padding:11px 8px;font-size:10px}
+ .filter-panel{width:100%;max-width:none}
+ .filter-panel-header{padding:22px 20px 17px}
+ .filter-form{padding:0 20px 20px}
+}
+@media(max-width:420px){
+ .shop-controls{gap:9px}
+ .filter-open-btn{padding:11px 8px;font-size:9px;gap:6px}
+ .sort-form select{font-size:9px}
+ .filter-panel-actions .btn{min-width:145px}
+}
+
+
+/* --- Out-of-stock black & white treatment --- */
+.product-card.is-out-of-stock .product-art img,
+.product-card.is-out-of-stock .db-product-image,
+.detail-art.is-out-of-stock .db-product-image,
+.detail-art.is-out-of-stock img {
+  filter: grayscale(100%) contrast(0.95);
+  opacity: 0.78;
+}
+.product-card.is-out-of-stock .car-placeholder,
+.detail-art.is-out-of-stock .car-placeholder {
+  filter: grayscale(100%) drop-shadow(0 12px 7px #0002);
+  opacity: 0.72;
+}
+.product-card.is-out-of-stock .product-tag {
+  background: #171717;
+  color: #fff;
+}
+
+/* --- Shop hero background video (mirrors home.php .video-hero) --- */
+.shop-hero.has-video {
+  position: relative;
+  overflow: hidden;
+  background: #111;
+  color: #fff;
+}
+.shop-hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+.shop-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, rgba(17,17,17,0.82) 0%, rgba(17,17,17,0.52) 55%, rgba(17,17,17,0.38) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+.shop-hero.has-video > .shop-hero-inner,
+.shop-hero.has-video > .shop-hero-mark {
+  position: relative;
+  z-index: 2;
+}
+.shop-hero.has-video h1 { color: #fff; }
+.shop-hero.has-video p { color: #e2e2e2; }
+.shop-hero.has-video .shop-hero-mark small { color: #ddd; }
